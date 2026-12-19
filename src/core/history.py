@@ -1,4 +1,12 @@
 import queue
+import os
+
+def getPrompt(filename):
+    if os.path.exists(filename):
+        with open(filename, 'r') as prompt:
+            return prompt.read()
+    else:
+        print("The system cannot find the amadeus directive file. ")
 
 class History:
     def __init__(self, MAXSIZE, prompt, debug=False):
