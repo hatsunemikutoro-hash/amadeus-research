@@ -2,10 +2,16 @@ import subprocess
 import atexit
 import requests
 import time
+import os
 
-llama_path = "/home/okabe/Documentos/projects/llama.cpp/build/bin/llama-server"
-model_path = "/run/media/okabe/d-mail/modelos/Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+from utils.pathUtils import get_path
+from dotenv import load_dotenv
+from pathlib import Path
 
+load_dotenv(get_path(".env"))
+
+llama_path = os.getenv("LLAMA_PATH")
+model_path = os.getenv("MODEL_PATH")
 def wait_server(attempts=120, delay=1):
     for _ in range(attempts):
         try:
