@@ -2,7 +2,7 @@ import sqlite3
 import os
 from datetime import datetime, timezone
 
-class EpisodicMem:
+class ConversationMemory:
     def __init__(self, debug=False):
         self.debug = debug
         self.connection = None
