@@ -46,6 +46,9 @@ class DriveSystem:
             need = self.needs[name]
             return need["value"] * need["weight"]
     
+    def getStatus(self):
+        return self.needs
+    
     def start(self):
         self.running = True
         self.thread = threading.Thread(
@@ -81,6 +84,6 @@ drive = DriveSystem(debug=True)
 
 try:
     drive.start()
-    drive.thread.join()
+    print(drive.getStatus())
 except KeyboardInterrupt:
     drive.stop()
